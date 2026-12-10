@@ -1,0 +1,56 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q surplusmesh examples",
+  "workflow_checks": [
+    {
+      "workflow_id": "mixed-moment",
+      "command": "python3 -m examples.workflows mixed-moment"
+    },
+    {
+      "workflow_id": "affine-volume",
+      "command": "python3 -m examples.workflows affine-volume"
+    },
+    {
+      "workflow_id": "cached-levels",
+      "command": "python3 -m examples.workflows cached-levels"
+    },
+    {
+      "workflow_id": "adaptive-replay",
+      "command": "python3 -m examples.workflows adaptive-replay"
+    },
+    {
+      "workflow_id": "vector-callbacks",
+      "command": "python3 -m examples.workflows vector-callbacks"
+    },
+    {
+      "workflow_id": "conditional-section",
+      "command": "python3 -m examples.workflows conditional-section"
+    },
+    {
+      "workflow_id": "density-moments",
+      "command": "python3 -m examples.workflows density-moments"
+    },
+    {
+      "workflow_id": "domain-map",
+      "command": "python3 -m examples.workflows domain-map"
+    },
+    {
+      "workflow_id": "split-domain",
+      "command": "python3 -m examples.workflows split-domain"
+    },
+    {
+      "workflow_id": "exhausted-frontier",
+      "command": "python3 -m examples.workflows exhausted-frontier"
+    },
+    {
+      "workflow_id": "downward-closure",
+      "command": "python3 -m examples.workflows downward-closure"
+    }
+  ]
+}

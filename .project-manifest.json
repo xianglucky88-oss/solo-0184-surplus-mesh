@@ -1,0 +1,481 @@
+{
+  "name": "solo-0184-surplus-mesh",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "adaptive",
+      "path": "surplusmesh/adaptive.py",
+      "responsibility": "Dimension-adaptive downset growth with auditable measured frontier.",
+      "entries": [
+        "adaptive"
+      ]
+    },
+    {
+      "id": "anisotropy",
+      "path": "surplusmesh/anisotropy.py",
+      "responsibility": "Build weighted total-degree index sets without exploring a dense cube.",
+      "entries": [
+        "level_set"
+      ]
+    },
+    {
+      "id": "audit_grid",
+      "path": "surplusmesh/audit_grid.py",
+      "responsibility": "Measure coefficient cancellation and exact unit-cube monomial moments.",
+      "entries": [
+        "grid_audit"
+      ]
+    },
+    {
+      "id": "budget",
+      "path": "surplusmesh/budget.py",
+      "responsibility": "Control evaluations separately from symbolic support construction.",
+      "entries": [
+        "EvaluationLimit",
+        "Budget"
+      ]
+    },
+    {
+      "id": "cache",
+      "path": "surplusmesh/cache.py",
+      "responsibility": "A cache commits a whole missing-node request or leaves itself unchanged.",
+      "entries": [
+        "Samples"
+      ]
+    },
+    {
+      "id": "closure",
+      "path": "surplusmesh/closure.py",
+      "responsibility": "Validate a complete downward-closed combination before sampling.",
+      "entries": [
+        "validate_set"
+      ]
+    },
+    {
+      "id": "comparison",
+      "path": "surplusmesh/comparison.py",
+      "responsibility": "Reevaluate an adaptive estimate from its accepted exact grid.",
+      "entries": [
+        "replay"
+      ]
+    },
+    {
+      "id": "convergence",
+      "path": "surplusmesh/convergence.py",
+      "responsibility": "Trace changes between nested grids without re-evaluating shared points.",
+      "entries": [
+        "convergence"
+      ]
+    },
+    {
+      "id": "difference",
+      "path": "surplusmesh/difference.py",
+      "responsibility": "Construct hierarchical quadrature increments with exact dyadic keys.",
+      "entries": [
+        "difference"
+      ]
+    },
+    {
+      "id": "domain",
+      "path": "surplusmesh/domain.py",
+      "responsibility": "Finite affine domains preserve physical Jacobian and axis identity.",
+      "entries": [
+        "Box"
+      ]
+    },
+    {
+      "id": "evaluator",
+      "path": "surplusmesh/evaluator.py",
+      "responsibility": "Honor exact point identities and check batch output cardinality and order.",
+      "entries": [
+        "evaluate"
+      ]
+    },
+    {
+      "id": "frontier",
+      "path": "surplusmesh/frontier.py",
+      "responsibility": "Only propose indices whose direct predecessors are all accepted.",
+      "entries": [
+        "frontier"
+      ]
+    },
+    {
+      "id": "grid",
+      "path": "surplusmesh/grid.py",
+      "responsibility": "An immutable sparse combination, reusable across integrands and boxes.",
+      "entries": [
+        "Grid",
+        "build_grid",
+        "integrate"
+      ]
+    },
+    {
+      "id": "indicator",
+      "path": "surplusmesh/indicator.py",
+      "responsibility": "Scale component increments and separate observed surplus from unknown tail.",
+      "entries": [
+        "scaled_size",
+        "active_indicator"
+      ]
+    },
+    {
+      "id": "indices",
+      "path": "surplusmesh/indices.py",
+      "responsibility": "Multi-indices and their one-axis predecessor and successor relations.",
+      "entries": [
+        "shift",
+        "predecessors",
+        "successors",
+        "valid_index"
+      ]
+    },
+    {
+      "id": "level_profile",
+      "path": "surplusmesh/level_profile.py",
+      "responsibility": "Expose per-axis usage of accepted and measured hierarchical levels.",
+      "entries": [
+        "level_profile"
+      ]
+    },
+    {
+      "id": "marginal",
+      "path": "surplusmesh/marginal.py",
+      "responsibility": "Fix selected coordinates and integrate the remaining physical axes.",
+      "entries": [
+        "section"
+      ]
+    },
+    {
+      "id": "measurement",
+      "path": "surplusmesh/measurement.py",
+      "responsibility": "Evaluate admissible candidates while preserving all resource refusals.",
+      "entries": [
+        "measure"
+      ]
+    },
+    {
+      "id": "moments",
+      "path": "surplusmesh/moments.py",
+      "responsibility": "Integrate density mass and raw coordinate moments in one vector.",
+      "entries": [
+        "moment_integrand",
+        "normalized_moments"
+      ]
+    },
+    {
+      "id": "operator",
+      "path": "surplusmesh/operator.py",
+      "responsibility": "Run one signed weighted operator and return its physical-domain integral.",
+      "entries": [
+        "integrate_terms"
+      ]
+    },
+    {
+      "id": "piecewise",
+      "path": "surplusmesh/piecewise.py",
+      "responsibility": "Combine subdomain integrals without applying a second volume factor.",
+      "entries": [
+        "integrate_pieces"
+      ]
+    },
+    {
+      "id": "product",
+      "path": "surplusmesh/product.py",
+      "responsibility": "Expand one separable hierarchical operator under a support budget.",
+      "entries": [
+        "tensor_terms"
+      ]
+    },
+    {
+      "id": "recipes",
+      "path": "surplusmesh/recipes.py",
+      "responsibility": "Bundle a measured candidate with the sample work attributable to it.",
+      "entries": [
+        "Candidate"
+      ]
+    },
+    {
+      "id": "rules",
+      "path": "surplusmesh/rules.py",
+      "responsibility": "Dyadically nested composite Simpson rules on closed unit intervals.",
+      "entries": [
+        "rule"
+      ]
+    },
+    {
+      "id": "selection",
+      "path": "surplusmesh/selection.py",
+      "responsibility": "Select a measured increment by scaled contribution per new point.",
+      "entries": [
+        "choose"
+      ]
+    },
+    {
+      "id": "settings",
+      "path": "surplusmesh/settings.py",
+      "responsibility": "Bind adaptive controls to both the domain and integrand components.",
+      "entries": [
+        "caps_for",
+        "scales_for"
+      ]
+    },
+    {
+      "id": "splitbox",
+      "path": "surplusmesh/splitbox.py",
+      "responsibility": "Partition one physical axis without changing other axis measures.",
+      "entries": [
+        "split_box"
+      ]
+    },
+    {
+      "id": "status",
+      "path": "surplusmesh/status.py",
+      "responsibility": "Explain whether an adaptive run exhausted a domain or hit a limit.",
+      "entries": [
+        "Stop",
+        "Result"
+      ]
+    },
+    {
+      "id": "transform",
+      "path": "surplusmesh/transform.py",
+      "responsibility": "Integrand adapters for explicit differentiable coordinate mappings.",
+      "entries": [
+        "transformed"
+      ]
+    },
+    {
+      "id": "vector",
+      "path": "surplusmesh/vector.py",
+      "responsibility": "Consistent finite scalar or multicomponent evaluation outputs.",
+      "entries": [
+        "components",
+        "weighted_sum"
+      ]
+    },
+    {
+      "id": "weights",
+      "path": "surplusmesh/weights.py",
+      "responsibility": "Combine signed exact coefficients before making opaque function calls.",
+      "entries": [
+        "combine_weights"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "mixed-moment",
+      "name": "精确分数核对常数和混合项",
+      "entry": "examples.workflows.mixed_moment",
+      "module_ids": [
+        "grid",
+        "weights",
+        "rules",
+        "audit_grid"
+      ],
+      "steps": [
+        "运行 mixed-moment 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "精确分数核对常数和混合项",
+      "failure": "偏离解析矩可在符号审计中观测",
+      "verification": "python3 -m examples.workflows mixed-moment"
+    },
+    {
+      "id": "affine-volume",
+      "name": "真实体积和向量分量顺序保持",
+      "entry": "examples.workflows.affine_volume",
+      "module_ids": [
+        "grid",
+        "domain",
+        "operator",
+        "cache",
+        "vector"
+      ],
+      "steps": [
+        "运行 affine-volume 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "真实体积和向量分量顺序保持",
+      "failure": "维度不匹配拒绝",
+      "verification": "python3 -m examples.workflows affine-volume"
+    },
+    {
+      "id": "cached-levels",
+      "name": "粗细网格共用节点并记录增量",
+      "entry": "examples.workflows.cached_levels",
+      "module_ids": [
+        "convergence",
+        "grid",
+        "cache",
+        "weights"
+      ],
+      "steps": [
+        "运行 cached-levels 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "粗细网格共用节点并记录增量",
+      "failure": "非嵌套层级会拒绝",
+      "verification": "python3 -m examples.workflows cached-levels"
+    },
+    {
+      "id": "adaptive-replay",
+      "name": "从已接纳索引重新组合并得到相同积分",
+      "entry": "examples.workflows.adaptive_replay",
+      "module_ids": [
+        "adaptive",
+        "frontier",
+        "measurement",
+        "indicator",
+        "comparison"
+      ],
+      "steps": [
+        "运行 adaptive-replay 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "从已接纳索引重新组合并得到相同积分",
+      "failure": "未接纳索引的观测不进入组合",
+      "verification": "python3 -m examples.workflows adaptive-replay"
+    },
+    {
+      "id": "vector-callbacks",
+      "name": "批回调与单点回调按相同列顺序积分",
+      "entry": "examples.workflows.vector_callbacks",
+      "module_ids": [
+        "grid",
+        "cache",
+        "evaluator",
+        "vector"
+      ],
+      "steps": [
+        "运行 vector-callbacks 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "批回调与单点回调按相同列顺序积分",
+      "failure": "批回调长度错误不会提交",
+      "verification": "python3 -m examples.workflows vector-callbacks"
+    },
+    {
+      "id": "conditional-section",
+      "name": "条件坐标固定后维度与幅值可复核",
+      "entry": "examples.workflows.conditional_section",
+      "module_ids": [
+        "marginal",
+        "domain",
+        "grid",
+        "operator"
+      ],
+      "steps": [
+        "运行 conditional-section 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "条件坐标固定后维度与幅值可复核",
+      "failure": "全轴固定或非法固定点拒绝",
+      "verification": "python3 -m examples.workflows conditional-section"
+    },
+    {
+      "id": "density-moments",
+      "name": "同批复核三角密度归一及中心二阶矩",
+      "entry": "examples.workflows.density_moments",
+      "module_ids": [
+        "moments",
+        "grid",
+        "vector",
+        "rules"
+      ],
+      "steps": [
+        "运行 density-moments 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "同批复核三角密度归一及中心二阶矩",
+      "failure": "负密度或零总量拒绝",
+      "verification": "python3 -m examples.workflows density-moments"
+    },
+    {
+      "id": "domain-map",
+      "name": "映射经过显式绝对行列式正确积分",
+      "entry": "examples.workflows.domain_map",
+      "module_ids": [
+        "transform",
+        "domain",
+        "grid",
+        "operator"
+      ],
+      "steps": [
+        "运行 domain-map 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "映射经过显式绝对行列式正确积分",
+      "failure": "非法行列式拒绝",
+      "verification": "python3 -m examples.workflows domain-map"
+    },
+    {
+      "id": "split-domain",
+      "name": "分片体积因子只应用一次",
+      "entry": "examples.workflows.split_domain",
+      "module_ids": [
+        "splitbox",
+        "piecewise",
+        "grid",
+        "domain"
+      ],
+      "steps": [
+        "运行 split-domain 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "分片体积因子只应用一次",
+      "failure": "异常切点拒绝",
+      "verification": "python3 -m examples.workflows split-domain"
+    },
+    {
+      "id": "exhausted-frontier",
+      "name": "保留预算内估计并标注未测前沿",
+      "entry": "examples.workflows.exhausted_frontier",
+      "module_ids": [
+        "adaptive",
+        "budget",
+        "frontier",
+        "status"
+      ],
+      "steps": [
+        "运行 exhausted-frontier 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "保留预算内估计并标注未测前沿",
+      "failure": "固定网格预算不足时不发出超额调用",
+      "verification": "python3 -m examples.workflows exhausted-frontier"
+    },
+    {
+      "id": "downward-closure",
+      "name": "网格从完整前驱集合构造",
+      "entry": "examples.workflows.downward_closure",
+      "module_ids": [
+        "grid",
+        "closure",
+        "indices",
+        "weights"
+      ],
+      "steps": [
+        "运行 downward-closure 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "网格从完整前驱集合构造",
+      "failure": "缺失前驱时拒绝组装",
+      "verification": "python3 -m examples.workflows downward-closure"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "层级差分",
+      "下闭索引",
+      "精确节点合并",
+      "批向量变换",
+      "预算感知缓存",
+      "前沿准入",
+      "尺度化排序",
+      "独立网格回放",
+      "条件截面",
+      "分片测度"
+    ]
+  }
+}
