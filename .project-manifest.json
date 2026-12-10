@@ -11,6 +11,16 @@
       ]
     },
     {
+      "id": "adaptive_interpolation",
+      "path": "surplusmesh/adaptive_interpolation.py",
+      "responsibility": "Refine an interpolant using measured hierarchical block surpluses.",
+      "entries": [
+        "InterpolationStep",
+        "AdaptiveSurrogate",
+        "adaptive_interpolate"
+      ]
+    },
+    {
       "id": "anisotropy",
       "path": "surplusmesh/anisotropy.py",
       "responsibility": "Build weighted total-degree index sets without exploring a dense cube.",
@@ -110,6 +120,16 @@
       ]
     },
     {
+      "id": "hat_basis",
+      "path": "surplusmesh/hat_basis.py",
+      "responsibility": "Exact dyadic identities for nested piecewise linear interpolation.",
+      "entries": [
+        "Hat",
+        "hats",
+        "overlap"
+      ]
+    },
+    {
       "id": "indicator",
       "path": "surplusmesh/indicator.py",
       "responsibility": "Scale component increments and separate observed surplus from unknown tail.",
@@ -127,6 +147,17 @@
         "predecessors",
         "successors",
         "valid_index"
+      ]
+    },
+    {
+      "id": "interpolation",
+      "path": "surplusmesh/interpolation.py",
+      "responsibility": "Fit tensor-product hierarchical surpluses on a downward-closed index set.",
+      "entries": [
+        "InterpolationLimit",
+        "InterpolationWork",
+        "Builder",
+        "interpolate"
       ]
     },
     {
@@ -234,6 +265,25 @@
       "entries": [
         "Stop",
         "Result"
+      ]
+    },
+    {
+      "id": "surrogate",
+      "path": "surplusmesh/surrogate.py",
+      "responsibility": "Evaluate a sparse interpolant and its physical-coordinate derivatives.",
+      "entries": [
+        "BasisTerm",
+        "Surrogate"
+      ]
+    },
+    {
+      "id": "surrogate_moments",
+      "path": "surplusmesh/surrogate_moments.py",
+      "responsibility": "Integrate centered surrogate products and decompose axis sensitivity.",
+      "entries": [
+        "Sensitivity",
+        "surrogate_covariance",
+        "surrogate_sensitivity"
       ]
     },
     {
@@ -462,6 +512,80 @@
       "success": "网格从完整前驱集合构造",
       "failure": "缺失前驱时拒绝组装",
       "verification": "python3 -m examples.workflows downward-closure"
+    },
+    {
+      "id": "surrogate-values",
+      "name": "由下闭稀疏层生成插值器",
+      "entry": "examples.workflows.surrogate_values",
+      "module_ids": [
+        "interpolation",
+        "surrogate",
+        "hat_basis",
+        "closure"
+      ],
+      "steps": [
+        "运行 surrogate-values 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "由下闭稀疏层生成插值器，计算任意合法坐标的值与物理梯度",
+      "failure": "把单位坐标导数误报为物理坐标导数",
+      "verification": "python3 -m examples.workflows surrogate-values"
+    },
+    {
+      "id": "adaptive-surplus",
+      "name": "按节点剩余量细化下闭前沿",
+      "entry": "examples.workflows.adaptive_surplus",
+      "module_ids": [
+        "adaptive_interpolation",
+        "interpolation",
+        "surrogate",
+        "hat_basis",
+        "frontier",
+        "cache"
+      ],
+      "steps": [
+        "运行 adaptive-surplus 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "按节点剩余量细化下闭前沿，报告复用、预算与停止原因",
+      "failure": "漏掉未探测前沿或重复采样",
+      "verification": "python3 -m examples.workflows adaptive-surplus"
+    },
+    {
+      "id": "conditional-surrogate",
+      "name": "对部分轴固定求值、其余轴解析积分",
+      "entry": "examples.workflows.conditional_surrogate",
+      "module_ids": [
+        "surrogate",
+        "interpolation",
+        "hat_basis",
+        "domain"
+      ],
+      "steps": [
+        "运行 conditional-surrogate 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "对部分轴固定求值、其余轴解析积分，保留条件均值口径",
+      "failure": "把截面积分与条件均值混用",
+      "verification": "python3 -m examples.workflows conditional-surrogate"
+    },
+    {
+      "id": "surrogate-variance",
+      "name": "解析计算均匀输入下的代理协方差与 Sobol 指标",
+      "entry": "examples.workflows.surrogate_variance",
+      "module_ids": [
+        "surrogate_moments",
+        "surrogate",
+        "hat_basis",
+        "interpolation"
+      ],
+      "steps": [
+        "运行 surrogate-variance 公开场景",
+        "核对返回值、状态或预算"
+      ],
+      "success": "解析计算均匀输入下的代理协方差与 Sobol 指标，保留交互效应",
+      "failure": "忽略交叉基积或把总效应当作一阶效应",
+      "verification": "python3 -m examples.workflows surrogate-variance"
     }
   ],
   "complexity": {
@@ -475,7 +599,12 @@
       "尺度化排序",
       "独立网格回放",
       "条件截面",
-      "分片测度"
+      "分片测度",
+      "层级线性帽函数",
+      "物理梯度",
+      "稀疏代理细化",
+      "精确基函数重叠",
+      "Sobol 敏感度"
     ]
   }
 }

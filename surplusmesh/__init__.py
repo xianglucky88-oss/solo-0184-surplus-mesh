@@ -14,3 +14,7 @@ from .piecewise import integrate_pieces
 from .splitbox import split_box
 from .status import Stop
 from .transform import transformed
+
+from .adaptive_interpolation import adaptive_interpolate
+from .interpolation import InterpolationLimit, InterpolationWork, interpolate
+from .surrogate_moments import surrogate_covariance, surrogate_sensitivity

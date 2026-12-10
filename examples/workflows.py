@@ -115,9 +115,66 @@ def downward_closure():
     raise AssertionError('accepted a grid missing parent indices')
 
 
+
+def _interaction(point):
+    x, y = point
+    return x + 2 * y + x * y
+
+
+def surrogate_values():
+    from surplusmesh import Box, interpolate, level_set
+
+    box = Box(((1, 3), (2, 6)))
+    approximation = interpolate(box, _interaction, level_set((1, 1), 2, (1, 1)))
+    query = (1.4, 5.5)
+    value, = approximation.evaluate(query)
+    assert abs(value - _interaction(query)) < 1e-12
+    assert all(abs(a - b) < 1e-12 for a, b in zip(approximation.gradient(query)[0], (6.5, 3.4)))
+    return value, approximation.gradient(query), approximation.integral()
+
+
+def adaptive_surplus():
+    from surplusmesh import Box, adaptive_interpolate
+
+    calls = []
+
+    def evaluate(point):
+        calls.append(point)
+        return abs(point[0] - .25)
+
+    result = adaptive_interpolate(Box(((0, 1),)), evaluate, 1e-12, caps=(4,))
+    assert len(calls) == len(set(calls)) == result.surrogate.evaluations
+    assert abs(result.surrogate.evaluate((.1,))[0] - .15) < 1e-12
+    return result.stop, result.surrogate.evaluations, result.surrogate.integral()
+
+
+def conditional_surrogate():
+    from surplusmesh import Box, interpolate, level_set
+
+    approximation = interpolate(Box(((0, 1),) * 2), _interaction, level_set((1, 1), 2, (1, 1)))
+    fixed, = approximation.conditional_mean({1: .8})
+    assert abs(fixed - 2.5) < 1e-12
+    return fixed, approximation.mean()
+
+
+def surrogate_variance():
+    from surplusmesh import Box, interpolate, level_set, surrogate_covariance, surrogate_sensitivity
+
+    def evaluate(point):
+        x, y = (2 * u - 1 for u in point)
+        return x * y, x + y
+
+    approximation = interpolate(Box(((0, 1),) * 2), evaluate, level_set((1, 1), 2, (1, 1)))
+    covariance = surrogate_covariance(approximation)
+    effects = surrogate_sensitivity(approximation)
+    assert abs(covariance[0][0] - 1 / 9) < 1e-12 and abs(covariance[1][1] - 2 / 3) < 1e-12
+    assert abs(effects.first_order[0][0]) < 1e-12 and abs(effects.total_effect[0][0] - 1) < 1e-12
+    return covariance, effects.first_order, effects.total_effect
+
 WORKFLOWS = (mixed_moment, affine_volume, cached_levels, adaptive_replay, vector_callbacks,
              conditional_section, density_moments, domain_map, split_domain, exhausted_frontier, downward_closure)
 
+WORKFLOWS += (surrogate_values, adaptive_surplus, conditional_surrogate, surrogate_variance,)
 
 def main():
     from argparse import ArgumentParser
