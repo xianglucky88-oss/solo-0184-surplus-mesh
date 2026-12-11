@@ -2,6 +2,9 @@
 from dataclasses import dataclass, field
 from math import isfinite, prod
 
+def physical_coordinate(lo, hi, width, u):
+    return hi if u == 1 else lo + width * float(u)
+
 @dataclass(frozen=True, slots=True)
 class Box:
     limits: tuple[tuple[float, float], ...]
@@ -21,4 +24,4 @@ class Box:
         object.__setattr__(self, 'volume', volume)
 
     def point(self, unit):
-        return tuple(b if u == 1 else a + width * float(u) for (a,b), width, u in zip(self.limits,self.widths,unit,strict=True))
+        return tuple(physical_coordinate(a, b, width, u) for (a,b), width, u in zip(self.limits,self.widths,unit,strict=True))

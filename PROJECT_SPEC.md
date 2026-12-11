@@ -8,7 +8,7 @@
 
 ## 计算约定
 
-积分域最多十维，使用嵌套中点和复合 Simpson 规则。各层差分在单位网格有理坐标上组合，消项后再查询固定网格。用户函数可逐点或按有序批返回固定宽度向量，自适应对同一坐标复用样本。 插值基独立于求积，具有确切的二进制节点身份。内部结点报告左右导数均值。方差按成对基函数的精确有理重叠积分计算，结果描述已拟合的代理。前沿停止以实测块 RMS 为启发指标，外推误差和黑盒函数误差均需另行估计。
+积分域最多十维，使用嵌套中点和复合 Simpson 规则。各层差分在单位网格有理坐标上组合，消项后再查询固定网格。用户函数可逐点或按有序批返回固定宽度向量，自适应对同一坐标复用样本。 插值基独立于求积，具有确切的二进制节点身份。代理在物理节点处分段：同一物理位置只向回调查询并计费一次，回查已纳入位置复现观测，且在物理节点划出的分段内连续且逐轴线性。内部结点报告左右导数均值，条件均值按未固定坐标的物理区间均匀取值。探查按物理位置计量新位置，可区分允许层级内没有新位置与当前额度用尽。方差按成对基函数的精确有理重叠积分计算，结果描述已拟合的代理。前沿停止以实测块 RMS 为启发指标，外推误差和黑盒函数误差均需另行估计。
 
 ## 数值及资源边界
 
@@ -23,19 +23,19 @@
 | `surplusmesh/anisotropy.py` | Build weighted total-degree index sets without exploring a dense cube. | level_set |
 | `surplusmesh/audit_grid.py` | Measure coefficient cancellation and exact unit-cube monomial moments. | grid_audit |
 | `surplusmesh/budget.py` | Control evaluations separately from symbolic support construction. | EvaluationLimit, Budget |
-| `surplusmesh/cache.py` | A cache commits a whole missing-node request or leaves itself unchanged. | Samples |
+| `surplusmesh/cache.py` | A cache commits a whole missing-node request or leaves itself unchanged. | Samples, PhysicalSamples |
 | `surplusmesh/closure.py` | Validate a complete downward-closed combination before sampling. | validate_set |
 | `surplusmesh/comparison.py` | Reevaluate an adaptive estimate from its accepted exact grid. | replay |
 | `surplusmesh/convergence.py` | Trace changes between nested grids without re-evaluating shared points. | convergence |
 | `surplusmesh/difference.py` | Construct hierarchical quadrature increments with exact dyadic keys. | difference |
-| `surplusmesh/domain.py` | Finite affine domains preserve physical Jacobian and axis identity. | Box |
-| `surplusmesh/evaluator.py` | Honor exact point identities and check batch output cardinality and order. | evaluate |
+| `surplusmesh/domain.py` | Finite affine domains preserve physical Jacobian and axis identity. | Box, physical_coordinate |
+| `surplusmesh/evaluator.py` | Honor exact point identities and check batch output cardinality and order. | evaluate, evaluate_points |
 | `surplusmesh/frontier.py` | Only propose indices whose direct predecessors are all accepted. | frontier |
 | `surplusmesh/grid.py` | An immutable sparse combination, reusable across integrands and boxes. | Grid, build_grid, integrate |
 | `surplusmesh/hat_basis.py` | Exact dyadic identities for nested piecewise linear interpolation. | Hat, hats, overlap |
 | `surplusmesh/indicator.py` | Scale component increments and separate observed surplus from unknown tail. | scaled_size, active_indicator |
 | `surplusmesh/indices.py` | Multi-indices and their one-axis predecessor and successor relations. | shift, predecessors, successors, valid_index |
-| `surplusmesh/interpolation.py` | Fit tensor-product hierarchical surpluses on a downward-closed index set. | InterpolationLimit, InterpolationWork, Builder, interpolate |
+| `surplusmesh/interpolation.py` | Fit tensor-product hierarchical surpluses on a downward-closed index set. | InterpolationLimit, InterpolationWork, Probe, Builder, interpolate |
 | `surplusmesh/level_profile.py` | Expose per-axis usage of accepted and measured hierarchical levels. | level_profile |
 | `surplusmesh/marginal.py` | Fix selected coordinates and integrate the remaining physical axes. | section |
 | `surplusmesh/measurement.py` | Evaluate admissible candidates while preserving all resource refusals. | measure |
@@ -49,7 +49,7 @@
 | `surplusmesh/settings.py` | Bind adaptive controls to both the domain and integrand components. | caps_for, scales_for |
 | `surplusmesh/splitbox.py` | Partition one physical axis without changing other axis measures. | split_box |
 | `surplusmesh/status.py` | Explain whether an adaptive run exhausted a domain or hit a limit. | Stop, Result |
-| `surplusmesh/surrogate.py` | Evaluate a sparse interpolant and its physical-coordinate derivatives. | BasisTerm, Surrogate |
+| `surplusmesh/surrogate.py` | Evaluate a sparse interpolant and its physical-coordinate derivatives. | BasisTerm, PhysicalAxis, Surrogate |
 | `surplusmesh/surrogate_moments.py` | Integrate centered surrogate products and decompose axis sensitivity. | Sensitivity, surrogate_covariance, surrogate_sensitivity |
 | `surplusmesh/transform.py` | Integrand adapters for explicit differentiable coordinate mappings. | transformed |
 | `surplusmesh/vector.py` | Consistent finite scalar or multicomponent evaluation outputs. | components, weighted_sum |

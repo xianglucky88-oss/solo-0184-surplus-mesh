@@ -3,10 +3,10 @@ from dataclasses import dataclass
 from itertools import product
 from math import isfinite, prod
 from .budget import Budget
-from .cache import Samples
+from .cache import PhysicalSamples
 from .closure import validate_set
 from .hat_basis import hats
-from .surrogate import BasisTerm, Surrogate
+from .surrogate import BasisTerm, Surrogate, physical_value
 from .vector import weighted_sum
 
 
@@ -26,9 +26,20 @@ class InterpolationWork:
                 raise ValueError('invalid interpolation operation limit')
 
 
+@dataclass(frozen=True, slots=True)
+class Probe:
+    """One measured block: fitted terms and newly sampled physical locations.
+
+    A probe with zero new locations found every node already sampled at its
+    physical location, while an exhausted quota raises instead of returning.
+    """
+    terms: tuple
+    new_locations: int
+
+
 class Builder:
     def __init__(self, domain, function, work, batch):
-        self.samples = Samples(function, domain, work.samples, batch)
+        self.samples = PhysicalSamples(function, domain, work.samples, batch)
         self.work = work
         self.blocks = {}
         self.terms = []
@@ -44,17 +55,19 @@ class Builder:
             raise InterpolationLimit('interpolation basis budget exceeded')
         bases = tuple(product(*axis_bases))
         nodes = tuple(tuple(axis.center for axis in basis) for basis in bases)
-        self.samples.require(nodes)
+        points = tuple(self.samples.physical(node) for node in nodes)
+        new_locations = self.samples.require(nodes)
         result = []
-        for node, basis in zip(nodes, bases):
-            older = [(float(value), term.coefficients) for term in self.terms if (value := term.value(node))]
+        for point, basis in zip(points, bases):
+            older = [(float(value), term.coefficients) for term in self.terms
+                     if (value := physical_value(term, self.samples.domain, point))]
             predicted = weighted_sum(older, self.samples.dimensions)
-            coefficients = tuple(actual - fitted for actual, fitted in zip(self.samples.values[node], predicted))
+            coefficients = tuple(actual - fitted for actual, fitted in zip(self.samples.values[point], predicted))
             if not all(map(isfinite, coefficients)):
                 raise ArithmeticError('hierarchical coefficient exceeds floating point range')
             result.append(BasisTerm(basis, coefficients))
         self.basis_checks += checks
-        return tuple(result)
+        return Probe(tuple(result), new_locations)
 
     def accept(self, index, terms):
         if len(self.terms) + len(terms) > self.work.samples.support:
@@ -71,5 +84,5 @@ def interpolate(domain, function, indices, work=InterpolationWork(), *, batch=Fa
     ordered = validate_set(indices, len(domain.limits))
     builder = Builder(domain, function, work, batch)
     for index in ordered:
-        builder.accept(index, builder.probe(index))
+        builder.accept(index, builder.probe(index).terms)
     return builder.finish()

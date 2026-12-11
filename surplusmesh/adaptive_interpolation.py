@@ -40,8 +40,8 @@ def adaptive_interpolate(domain, function, tolerance, work=InterpolationWork(), 
     builder = Builder(domain, function, work, batch)
     origin = (0,) * dimension
     first = builder.probe(origin)
-    builder.accept(origin, first)
-    steps = [InterpolationStep(origin, _block_rms(first), len(builder.samples.values), len(first))]
+    builder.accept(origin, first.terms)
+    steps = [InterpolationStep(origin, _block_rms(first.terms), len(builder.samples.values), len(first.terms))]
     pending, blocked = {}, set()
     stop = 'axis_caps'
     while active := frontier(builder.blocks.keys(), caps):
@@ -49,19 +49,24 @@ def adaptive_interpolate(domain, function, tolerance, work=InterpolationWork(), 
             if index in pending or index in blocked:
                 continue
             try:
-                terms = builder.probe(index)
+                probe = builder.probe(index)
             except (EvaluationLimit, InterpolationLimit):
                 blocked.add(index)
                 continue
-            pending[index] = terms, _block_rms(terms)
+            pending[index] = probe.terms, _block_rms(probe.terms), probe.new_locations
         selectable = [(index, values) for index, values in pending.items()
                       if len(values[0]) + len(builder.terms) <= work.samples.support]
         if not selectable:
             stop = 'work_limit'
             break
-        best, (terms, rms) = min(selectable, key=lambda item: (-max(item[1][1]), item[0]))
+        best, (terms, rms, new_locations) = min(selectable, key=lambda item: (-max(item[1][1]), item[0]))
         if max(rms) <= tolerance:
-            stop = 'work_limit' if blocked or len(selectable) < len(pending) else 'frontier_tolerance'
+            if blocked or len(selectable) < len(pending):
+                stop = 'work_limit'
+            elif not any(values[2] for values in pending.values()):
+                stop = 'no_new_locations'
+            else:
+                stop = 'frontier_tolerance'
             break
         builder.accept(best, terms)
         del pending[best]
